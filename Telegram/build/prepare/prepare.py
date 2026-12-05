@@ -1509,10 +1509,7 @@ depends:python/Scripts/activate.bat
     cd ..\\..
     ninja -C out/Debug%FolderPostfix% common crash_generation_client exception_handler
 release:
-    ninja -C out/Release%FolderPostfix% common crash_generation_client exception_handler
-    cd tools\\windows\\dump_syms
-    gyp dump_syms.gyp --format=msvs
-    msbuild -m dump_syms.vcxproj /property:Configuration=Release /property:Platform="x64" %ToolsetProp%
+    echo Skipping breakpad release tools (crash reports disabled).
 win:
     deactivate
 mac:
