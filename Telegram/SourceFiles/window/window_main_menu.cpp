@@ -1,5 +1,5 @@
 /*
-This file is part of Telegram Desktop,
+This file is part of StormGram,
 the official desktop application for the Telegram messaging service.
 
 For license and copyright information please follow this link:
@@ -388,7 +388,7 @@ MainMenu::MainMenu(
 	parentResized();
 
 	_telegram->setMarkedText(tr::link(
-		u"Telegram Desktop"_q,
+		u"StormGram"_q,
 		u"https://desktop.telegram.org"_q));
 	_telegram->setLinksTrusted();
 	// The canary version is too long for the "Version {version}" form.
