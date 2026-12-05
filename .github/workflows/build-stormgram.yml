@@ -61,6 +61,19 @@ jobs:
           set CARGO_INCREMENTAL=0
           %TBUILD%\%REPO_NAME%\Telegram\build\prepare\win.bat silent
 
+      - name: Trim debug libraries
+        shell: pwsh
+        run: |
+          $libs = "$env:TBUILD\Libraries"
+          Get-ChildItem $libs -Recurse -Directory -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -in @('Debug','debug-static','debug-shared','debug') } |
+            ForEach-Object { Remove-Item $_.FullName -Recurse -Force -ErrorAction SilentlyContinue }
+          Get-ChildItem "$libs\win64\Qt-6.11.2" -Recurse -File -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -match 'd\.(dll|lib|pdb)$' } |
+            ForEach-Object { Remove-Item $_.FullName -Force -ErrorAction SilentlyContinue }
+          Write-Host ('{0:N1} GB free after trim' -f ((Get-PSDrive C).Free / 1GB))
+          exit 0
+
       - name: Configure (Release)
         run: |
           cd %TBUILD%\%REPO_NAME%\Telegram
@@ -69,6 +82,9 @@ jobs:
           -D TDESKTOP_API_HASH=014b35b6184100b085b0d0572f9b5103 ^
           -D CMAKE_CONFIGURATION_TYPES=Release ^
           -D CMAKE_MSVC_DEBUG_INFORMATION_FORMAT= ^
+          -D CMAKE_CXX_FLAGS_RELEASE="/O2 /Ob2 /DNDEBUG" ^
+          -D CMAKE_C_FLAGS_RELEASE="/O2 /Ob2 /DNDEBUG" ^
+          -D CMAKE_EXE_LINKER_FLAGS_RELEASE="/INCREMENTAL:NO /DEBUG:NONE /OPT:REF /OPT:ICF" ^
           -D DESKTOP_APP_DISABLE_AUTOUPDATE=ON ^
           -D DESKTOP_APP_DISABLE_CRASH_REPORTS=ON
 
