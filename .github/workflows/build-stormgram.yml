@@ -68,9 +68,8 @@ jobs:
           Get-ChildItem $libs -Recurse -Directory -ErrorAction SilentlyContinue |
             Where-Object { $_.Name -in @('Debug','debug-static','debug-shared','debug') } |
             ForEach-Object { Remove-Item $_.FullName -Recurse -Force -ErrorAction SilentlyContinue }
-          Get-ChildItem "$libs\win64\Qt-6.11.2" -Recurse -File -ErrorAction SilentlyContinue |
-            Where-Object { $_.Name -match 'd\.(dll|lib|pdb)$' } |
-            ForEach-Object { Remove-Item $_.FullName -Force -ErrorAction SilentlyContinue }
+          # NOTE: Qt bundled libs (e.g. Qt6BundledPcre2d) are referenced by Qt cmake configs;
+          # removing them breaks Configure. Only trim debug build dirs outside Qt.
           Write-Host ('{0:N1} GB free after trim' -f ((Get-PSDrive C).Free / 1GB))
           exit 0
 
