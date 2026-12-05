@@ -1,5 +1,5 @@
 /*
-This file is part of Telegram Desktop,
+This file is part of StormGram,
 the official desktop application for the Telegram messaging service.
 
 For license and copyright information please follow this link:
@@ -1020,7 +1020,7 @@ void Notification::updateNotifyDisplay() {
 				: TextWithEntities{ name };
 		};
 		auto title = options.hideNameAndPhoto
-			? TextWithEntities{ u"Telegram Desktop"_q }
+			? TextWithEntities{ u"StormGram"_q }
 			: reminder
 			? tr::lng_notification_reminder(tr::now, tr::marked)
 			: topicWithChat();

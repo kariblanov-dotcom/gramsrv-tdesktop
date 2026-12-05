@@ -1,5 +1,5 @@
 /*
-This file is part of Telegram Desktop,
+This file is part of StormGram,
 the official desktop application for the Telegram messaging service.
 
 For license and copyright information please follow this link:
@@ -65,7 +65,7 @@ rpl::producer<TextWithEntities> Text3() {
 } // namespace
 
 void AboutBox(not_null<Ui::GenericBox*> box) {
-	box->setTitle(u"Telegram Desktop"_q);
+	box->setTitle(u"StormGram"_q);
 
 	auto layout = box->verticalLayout();
 
@@ -107,7 +107,7 @@ void AboutBox(not_null<Ui::GenericBox*> box) {
 			box->getDelegate()->show(
 				Ui::MakeInformBox(
 					"The link to the current private alpha "
-					"version of Telegram Desktop was copied "
+					"version of StormGram was copied "
 					"to the clipboard."));
 		} else {
 			File::OpenUrl(Core::App().changelogLink());
