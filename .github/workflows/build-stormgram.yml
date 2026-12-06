@@ -30,17 +30,12 @@ jobs:
           Remove-Item "C:\ghcup", "C:\cabal", "C:\Program Files\LLVM", "C:\vcpkg", "C:\tools\kotlinc", "C:\tools\php", "C:\tools\Apache24", "C:\tools\nginx-*", "C:\selenium", "C:\SeleniumWebDrivers", "C:\Program Files\R", "C:\Program Files (x86)\R", "C:\rtools*", "C:\Program Files\Google\Chrome*", "C:\Program Files (x86)\Google\Chrome*", "C:\Program Files\Mozilla Firefox*", "C:\ProgramData\Package Cache" -Recurse -Force -ErrorAction SilentlyContinue
           Get-ChildItem "C:\ProgramData\Microsoft\VisualStudio\Packages" -Exclude _Instances -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
           Remove-Item C:\hostedtoolcache\windows\Go*, C:\hostedtoolcache\windows\Ruby*, C:\hostedtoolcache\windows\PyPy*, C:\hostedtoolcache\windows\Java_*, C:\hostedtoolcache\windows\NuGet* -Recurse -Force -ErrorAction SilentlyContinue
-          # tdesktop needs several GB on D:; remove preinstalled bulk there too
-          Remove-Item "D:\a\_work\_tool", "D:\a\_work\_temp", "D:\a\_work\_actions" -Recurse -Force -ErrorAction SilentlyContinue
           Write-Host ('C free {0:N1} GB; D free {1:N1} GB' -f ((Get-PSDrive C).Free / 1GB), ((Get-PSDrive D).Free / 1GB))
-          exit 0
-          Write-Host ('{0:N1} GB -> {1:N1} GB free' -f $before, ((Get-PSDrive C).Free / 1GB))
           exit 0
 
       - name: Prepare directories
         run: |
-          mkdir %userprofile%\TBuild\Libraries
-          mklink /d %GITHUB_WORKSPACE%\TBuild %userprofile%\TBuild
+          mkdir %TBUILD%\Libraries
 
       - name: Clone
         uses: actions/checkout@v4
@@ -90,6 +85,12 @@ jobs:
           -D CMAKE_EXE_LINKER_FLAGS_RELEASE="/INCREMENTAL:NO /DEBUG:NONE /OPT:REF /OPT:ICF" ^
           -D DESKTOP_APP_DISABLE_AUTOUPDATE=ON ^
           -D DESKTOP_APP_DISABLE_CRASH_REPORTS=ON
+
+      - name: Free space before build
+        shell: pwsh
+        run: |
+          Write-Host ('C free {0:N1} GB; D free {1:N1} GB' -f ((Get-PSDrive C).Free / 1GB), ((Get-PSDrive D).Free / 1GB))
+          exit 0
 
       - name: Build Release
         run: |
