@@ -142,6 +142,11 @@ jobs:
             echo "ARTIFACT_NAME=StormGram-linux-x86_64" >> $GITHUB_ENV
           fi
 
+          # AppStream changelog generation runs the container's Python, whose
+          # pyexpat is linked against a newer libexpat than Rocky 8 provides.
+          # It only produces packaging metadata, so skip the target.
+          sed -i 's/generate_appstream_changelog(Telegram/# generate_appstream_changelog(Telegram/' Telegram/CMakeLists.txt
+
           ccache -z
 
           docker run --rm \
