@@ -97,7 +97,7 @@ jobs:
       - name: Build Release
         run: |
           cd %TBUILD%\%REPO_NAME%
-          cmake --build out --config Release --target Telegram --parallel
+          cmake --build out --config Release --target Telegram --parallel 2
 
       - name: Stage artifact
         run: |
